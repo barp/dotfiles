@@ -54,3 +54,18 @@ o.window({ class = "^dev\\.local\\.sentence-miner\\.picker$" }, {
 -- "always" rather than "fullscreen": a borderless-windowed game counts too.
 o.window({ class = "^steam_app_\\d+$" }, { idle_inhibit = "always" })
 o.window({ class = "^gamescope$" }, { idle_inhibit = "always" })
+
+-- A2Tools DPS meter: an overlay, so it must float above the game rather than
+-- tile beside it, and stay put when the workspace changes. Rule shape is from
+-- the project's own Linux docs (docs/linux.md).
+-- The -default-opacity tag is ours: Omarchy dims unfocused windows to 0.96, and
+-- an overlay is unfocused by definition, so it would never render at full
+-- strength. The meter has its own transparency setting; let that own it.
+o.window({ class = "^(a2tools\\-dps\\-meter)$" }, {
+  float       = true,
+  pin         = true,
+  no_blur     = true,
+  border_size = 0,
+  tag         = "-default-opacity",
+  opacity     = "1 1",
+})

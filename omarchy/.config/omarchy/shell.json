@@ -1,5 +1,6 @@
 {
   "bar": {
+    "background": "glassy",
     "centerAnchor": "omarchy.clock",
     "layout": {
       "left": [
@@ -84,8 +85,7 @@
         }
       ]
     },
-    "position": "top",
-    "transparent": false
+    "position": "top"
   },
   "idle": {
     "lock": 300,

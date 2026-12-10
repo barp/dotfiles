@@ -21,7 +21,7 @@ hl.config({
     shadow = {
       enabled      = true,
       range        = 30,
-      render_power = 5,
+      render_power = 4,
       offset       = "0 5",
       color        = "rgba(00000070)",
     },
@@ -50,3 +50,8 @@ o.window("^(chrome-app\\.zoom.*)$", { opacity = 1 })
 local unreal = { class = "^(UnrealEditor)$", title = "^\\w*$" }
 o.window(unreal, { no_initial_focus = true })
 o.window(unreal, { no_anim = true })
+
+-- Opt another application in to Omarchy's standard transparency.
+-- Find its class with: hyprctl clients
+-- o.transparent_window("my-app")
+-- o.transparent_window("my-app", "0.9 0.85") -- Custom active/inactive opacity.

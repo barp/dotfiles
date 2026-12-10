@@ -21,6 +21,9 @@
           "verticalFormat": "HH\n—\nmm"
         },
         {
+          "id": "omarchy.elsewhen"
+        },
+        {
           "id": "omarchy.weather"
         }
       ],
@@ -91,6 +94,9 @@
   "plugins": [
     {
       "id": "gmaxxxie.fcitx5-theme"
+    },
+    {
+      "id": "local.ime-panel"
     }
   ],
   "version": 1

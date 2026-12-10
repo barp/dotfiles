@@ -100,3 +100,10 @@ o.bind("CTRL + RIGHT", "Next workspace", hl.dsp.focus({ workspace = "e+1" }))
 o.bind("SUPER + M", "Mine sentence", "$HOME/sentence-miner/bind.sh grab --shot")
 o.bind("SUPER + ALT + M", "Mine (choose word)", "$HOME/sentence-miner/bind.sh grab --shot --pick")
 o.bind("SUPER + CTRL + M", "Mine previous line", "$HOME/sentence-miner/bind.sh grab --shot --back 1")
+
+------------------------------------------------------------------
+-- Input method (fcitx5)
+------------------------------------------------------------------
+
+-- Release Omarchy's terminal CTRL+SPACE hook so fcitx5 owns Ctrl+Space everywhere.
+hl.unbind("CTRL + SPACE")

@@ -21,7 +21,5 @@
 	machineId = cli/24d5e92090974712a7835c085c09fce8
 [credential "https://github.com"]
 	helper = 
-	helper = !/home/bar/.local/share/mise/installs/gh/2.98.0/gh_2.98.0_linux_amd64/bin/gh auth git-credential
 [credential "https://gist.github.com"]
 	helper = 
-	helper = !/home/bar/.local/share/mise/installs/gh/2.98.0/gh_2.98.0_linux_amd64/bin/gh auth git-credential

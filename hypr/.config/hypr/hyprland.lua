@@ -11,6 +11,9 @@ dofile((os.getenv("OMARCHY_PATH") or "/usr/share/omarchy") .. "/default/hypr/boo
 -- omarchy_preinstalled_bindings = false
 
 -- Load Omarchy defaults.
+-- Your own gestures replace Omarchy's defaults.
+omarchy_default_gestures = false
+
 require("default.hypr.omarchy")
 
 -- Put your personal overrides in these files. They're loaded after Omarchy's
@@ -69,3 +72,36 @@ o.window({ class = "^(a2tools\\-dps\\-meter)$" }, {
   tag         = "-default-opacity",
   opacity     = "1 1",
 })
+
+-- SUPER + drag moves (left button) or resizes (right button) the focused
+-- window. On a fullscreen game that drops fullscreen and leaves a small
+-- floating window, and SUPER is held constantly while playing -- sentence
+-- mining lives on SUPER+M -- so a stray click during that lands as a drag.
+--
+-- Hyprland has no "immovable" window rule, so the binds themselves are
+-- switched off while a game holds focus and switched back on when it doesn't.
+-- Rebound here rather than reused because o.bind() does not hand back the
+-- keybind object, and set_enabled() needs it.
+hl.unbind("SUPER + mouse:272")
+hl.unbind("SUPER + mouse:273")
+
+local drag_binds = {
+  hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true, description = "Move window" }),
+  hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Resize window" }),
+}
+
+local function sync_drag_binds()
+  local win = hl.get_active_window()
+  local class = win and win.class or ""
+  local is_game = class:match("^steam_app_%d+$") ~= nil or class == "gamescope"
+
+  for _, bind in ipairs(drag_binds) do
+    bind:set_enabled(not is_game)
+  end
+end
+
+-- workspace.active covers leaving a game's workspace; window.active covers
+-- alt-tabbing within one and the game exiting.
+hl.on("window.active", sync_drag_binds)
+hl.on("workspace.active", sync_drag_binds)
+sync_drag_binds()

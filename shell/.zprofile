@@ -37,3 +37,7 @@ export TF_PLUGIN_CACHE_DIR=$HOME/.cache/terraform/
 
 export PATH="/home/bar/.moon/bin:$PATH"
 . <(mise env)
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/bar/.local/bin:$PATH"

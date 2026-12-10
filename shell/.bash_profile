@@ -9,3 +9,7 @@
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 [ -f "$HOME/.deno/env" ] && . "$HOME/.deno/env"
 source /home/bar/.local/share/bash-completion/completions/deno.bash
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/bar/.local/bin:$PATH"

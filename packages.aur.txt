@@ -1,7 +1,6 @@
 amazon-ecr-credential-helper
 aws-cli-bin
 battop
-cmake3
 discord-qt
 envycontrol
 flux-bin

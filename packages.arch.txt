@@ -27,7 +27,7 @@ chromium
 clamav
 clang
 cliamp
-cmake3
+cmake
 cups
 cups-filters
 cups-pk-helper
@@ -149,7 +149,7 @@ noto-fonts-extra
 nss-mdns
 ntfs-3g
 ntfsprogs
-nvidia-open-dkms
+nvidia-open
 nvidia-prime
 nvidia-prime-rtd3pm
 nvidia-utils
@@ -160,6 +160,7 @@ omacut
 omarchy
 omarchy-keyring
 omarchy-nvim
+omarchy-power-profiles-daemon
 omarchy-settings
 omawrite
 openbsd-netcat
@@ -176,7 +177,6 @@ pipewire-pulse
 plocate
 plymouth
 postgresql-libs
-power-profiles-daemon
 powertop
 python-gobject
 python-pillow

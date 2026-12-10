@@ -287,6 +287,9 @@ stow_packages() {
     echo "  error: working tree is dirty. Commit or stash first - stowing uses" >&2
     echo "         'git checkout' to discard files adopted from \$HOME." >&2
     git status --short | sed 's/^/         /' >&2
+    [ "$fcitx_was_running" -eq 1 ] \
+      && systemctl --user start omarchy-fcitx5.service \
+      && echo "  restarted fcitx5"
     return 1
   fi
 
@@ -322,6 +325,7 @@ if [ "$SKIP_PACKAGES" -eq 0 ]; then
   # so drop unknown names with a warning rather than lose the batch.
   valid="" unknown=""
   for p in $repo_pkgs; do
+    pacman -Qq "$p" >/dev/null 2>&1 && continue
     if pacman -Si "$p" >/dev/null 2>&1; then valid="$valid $p"; else unknown="$unknown $p"; fi
   done
   [ -n "$unknown" ] && echo "  not in any configured repo, skipped:$unknown"
